@@ -13,10 +13,10 @@
 	                    </div>
 		        		<div class="col-md-4 offset-md-1 footer-contact wow fadeInDown">
 		        			<h3>Contacto</h3>
-		                	<p><i class="fas fa-map-marker-alt"></i> C/ A quien le importa</p>
-		                	<p><i class="fas fa-phone"></i> Phone: (0039) 00 000 0000 00</p>
-		                	<p><i class="fas fa-envelope"></i> Email: <a href="mailto:hello@domain.com">jorgepallol1@gmail.com</a></p>
-		                	<p><i class="fab fa-skype"></i> Skype: No tengo, uso Zoom</p>
+                            <p><i class="fas fa-map-marker-alt"></i> Ciudad de ejemplo</p>
+                            <p><i class="fas fa-phone"></i> Teléfono de ejemplo</p>
+                            <p><i class="fas fa-envelope"></i> Contacto de ejemplo</p>
+                            <p><i class="fab fa-skype"></i> Cuenta de ejemplo</p>
 	                    </div>
 	                    <div class="col-md-4 footer-links wow fadeInUp">
 	                    	<div class="row">

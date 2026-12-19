@@ -1,0 +1,41 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 280">
+  <defs>
+    <pattern id="ventanas" width="24" height="30" patternUnits="userSpaceOnUse">
+      <path d="M7 23V12a5 5 0 0 1 10 0v11" fill="#204b44"/>
+      <path d="M12 9v14" stroke="#f2bc7e" stroke-width="1.5"/>
+    </pattern>
+    <pattern id="tejas" width="14" height="8" patternUnits="userSpaceOnUse">
+      <path d="M0 0q7 12 14 0" fill="none" stroke="#924534" stroke-width="1.6"/>
+    </pattern>
+    <g id="cipres"><path d="M0 0v-52" stroke="#b48b53" stroke-width="5"/><path d="M0-12Q-32-14-1-124Q30-19 0-12Z" fill="#719776"/><path d="M0-12Q-27-12-1-124Z" fill="#284f3c"/></g>
+    <g id="casa">
+      <path d="M0 0v-117l53-27 56 27V0" fill="#f3d9a8"/>
+      <path d="M109 0v-117l33-6V0" fill="#d59062"/>
+      <path d="M9-96h91v88H9Z" fill="url(#ventanas)"/>
+      <path d="M-6-111l56-48h72l26 44H70l-19-28-39 32Z" fill="#d46545"/>
+      <path d="M50-159h72l26 44H70Z" fill="url(#tejas)"/>
+    </g>
+  </defs>
+  <circle cx="361" cy="127" r="95" fill="#f3a268"/>
+  <path d="M55 199Q200 73 316 147T600 90V280H0Z" fill="#437664"/>
+  <path d="M0 250Q160 146 265 196T600 135V280H0Z" fill="#82a17a"/>
+  <path d="M158 112Q180 91 199 111Q217 69 268 106L300 112ZM409 91Q445 59 469 86L510 91Z" fill="#f8dfaf"/>
+  <path d="M64 209C-15 129 77 52 159 56S310-1 407 21S483 92 528 76" stroke="#f7dbab" fill="none" stroke-width="2" stroke-dasharray="4 7" stroke-linecap="round"/>
+  <path d="M514 46a24 24 0 1 1 48 0q0 17-24 40-24-23-24-40" fill="#ef8059"/>
+  <circle cx="538" cy="46" r="9" fill="#fff2ca"/>
+  <use href="#cipres" transform="translate(103 260) scale(.8)"/>
+  <use href="#cipres" transform="translate(149 260) scale(1.11)"/>
+  <use href="#casa" transform="translate(188 259) scale(.94 .84)"/>
+  <path d="M305 258V84h58v174" fill="#e1af79"/>
+  <path d="M343 84h20v162h-20Z" fill="#c17d54"/>
+  <path d="M299 86 334 29l35 57Z" fill="#bd5738"/>
+  <path d="M334 29 369 86h-20Z" fill="#8f4735"/>
+  <path d="M313 104h24v77h-24Z" fill="url(#ventanas)"/>
+  <use href="#casa" transform="translate(354 265) scale(.87 .65)"/>
+  <use href="#cipres" transform="translate(488 248) scale(1.2)"/>
+  <use href="#cipres" transform="translate(524 264) scale(.76)"/>
+  <path d="M22 273Q125 230 225 248T406 246Q546 217 600 184V280H0Z" fill="#254f41"/>
+  <path d="M99 280Q215 230 361 255T600 219V280Z" fill="#527e57"/>
+  <path d="M228 280Q296 266 243 251L265 250Q379 258 312 280Z" fill="#f2ce90"/>
+  <path d="M386 69q10-4 18 2 4-11 13-11M134 121q13-4 21 4 5-11 17-12" fill="none" stroke="#183e36" stroke-width="3" stroke-linecap="round"/>
+</svg>
