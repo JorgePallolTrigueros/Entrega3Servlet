@@ -1,0 +1,108 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self'; connect-src 'self'; form-action 'self'; base-uri 'none'">
+  <meta name="theme-color" content="#153f38">
+  <meta name="referrer" content="no-referrer">
+  <title>Agenda · Mis direcciones</title>
+  <link rel="icon" href="agenda.svg">
+  <link rel="stylesheet" href="agenda.css">
+  <script defer src="agenda.js"></script>
+</head>
+<body>
+  <header>
+    <div class="marca"><span aria-hidden="true">✳</span> Agenda</div>
+    <a hidden id="volver" href="../../proyectos.html">← Proyectos</a>
+    <div hidden id="acciones"><button id="perfil">Mi cuenta</button><button id="salir">Salir</button></div>
+  </header>
+  <main>
+    <p id="mensaje" role="status">Abriendo la agenda…</p>
+    <section id="acceso" hidden>
+      <div class="portada">
+        <p class="etiqueta">Tu agenda privada</p>
+        <h1>Un sitio para<br>tus lugares.</h1>
+        <img src="agenda.svg" width="600" height="280" alt="">
+      </div>
+      <form method="post" id="entrar">
+        <h2 id="tituloAcceso">Iniciar sesión</h2>
+        <p id="temporal" hidden>Prueba local en memoria. Usa datos ficticios. Las cuentas se borran al apagar el servidor.</p>
+        <fieldset id="alta" disabled hidden>
+          <label>Nombre<input name="nombre" autocomplete="given-name" maxlength="60" required></label>
+          <label>Apellidos<input name="apellidos" autocomplete="family-name" maxlength="100"></label>
+        </fieldset>
+        <label>Correo electrónico<input name="correo" type="email" autocomplete="username" maxlength="254" required></label>
+        <label>Contraseña<input name="clave" type="password" autocomplete="current-password" minlength="12" maxlength="128" required></label>
+        <small>Entre 12 y 128 caracteres.</small>
+        <p class="error" role="alert"></p>
+        <button class="principal" id="enviar">Entrar</button>
+        <button type="button" class="texto" id="alternar">Crear cuenta</button>
+      </form>
+    </section>
+    <section id="agenda" hidden>
+      <div class="portada resumen">
+        <div>
+          <p class="etiqueta" id="titular"></p>
+          <h1>Mis direcciones</h1>
+          <button class="principal" id="nueva">＋ Nueva dirección</button>
+        </div>
+        <img src="agenda.svg" width="600" height="280" alt="">
+      </div>
+      <p class="nota" id="muestra" hidden>Demo con datos ficticios. Usa solo direcciones inventadas. Los cambios se pierden al recargar.</p>
+      <div class="herramientas">
+        <label class="buscar"><span aria-hidden="true"></span><input id="buscar" type="search" placeholder="Buscar una dirección…" aria-label="Buscar una dirección" maxlength="180"></label>
+        <div class="filtros" role="group" aria-label="Filtrar direcciones">
+          <button id="todas" aria-pressed="true">Todas</button>
+          <button id="favoritas" aria-pressed="false">★ Favoritas</button>
+        </div>
+      </div>
+      <p id="cuenta" role="status"></p>
+      <div id="tarjetas"></div>
+      <div id="vacio" hidden><h2 id="sinResultados"></h2><button id="restablecer"></button></div>
+    </section>
+  </main>
+  <template id="ficha">
+    <article>
+      <div class="cabecera"><span class="numero"></span><button class="estrella" type="button"></button></div>
+      <h2></h2>
+      <p></p>
+      <div class="pie"><button data-accion="editar">Editar</button><button data-accion="borrar">Eliminar</button></div>
+    </article>
+  </template>
+  <dialog id="editor" aria-labelledby="tituloDireccion">
+    <form method="post" id="direccion">
+      <h2 id="tituloDireccion">Nueva dirección</h2>
+      <p id="instrucciones"></p>
+      <label>Dirección<input name="linea" maxlength="180" required placeholder="Calle del Faro, 12"></label>
+      <label>Complemento <small>(opcional)</small><input name="complemento" maxlength="160" placeholder="Barrio del Puerto"></label>
+      <label class="casilla"><input type="checkbox" name="favorita"> Marcar como favorita</label>
+      <p class="error" role="alert"></p>
+      <div class="pie"><button type="button" data-cerrar>Cancelar</button><button class="principal">Guardar</button></div>
+    </form>
+  </dialog>
+  <dialog id="datosCuenta" aria-labelledby="tituloCuenta">
+    <form method="post" id="cambiar">
+      <h2 id="tituloCuenta">Mi cuenta</h2>
+      <label>Nombre<input name="nombre" autocomplete="given-name" maxlength="60" required></label>
+      <label>Apellidos<input name="apellidos" autocomplete="family-name" maxlength="100"></label>
+      <label>Correo electrónico<input name="correo" type="email" autocomplete="username" maxlength="254" required></label>
+      <label>Contraseña nueva <small>(opcional)</small><input name="clave" type="password" autocomplete="new-password" minlength="12" maxlength="128"></label>
+      <label>Contraseña actual<input name="actual" type="password" autocomplete="current-password" required maxlength="128"></label>
+      <small>Por seguridad tendrás que volver a iniciar sesión.</small>
+      <p class="error" role="alert"></p>
+      <div class="pie"><button type="button" data-cerrar>Cancelar</button><button class="principal">Guardar</button></div>
+      <button type="button" id="baja" class="texto peligro">Eliminar mi cuenta</button>
+    </form>
+  </dialog>
+  <dialog id="confirmacion" aria-labelledby="tituloBorrar">
+    <form method="post" id="eliminar">
+      <h2 id="tituloBorrar"></h2><p id="detalleBorrar"></p>
+      <label id="validarBaja">Contraseña actual<input name="actual" type="password" autocomplete="current-password" maxlength="128" required></label>
+      <p class="error" role="alert"></p>
+      <div class="pie"><button type="button" data-cerrar autofocus>Cancelar</button><button class="principal peligro">Eliminar</button></div>
+    </form>
+  </dialog>
+  <noscript>Activa JavaScript para usar la agenda.</noscript>
+</body>
+</html>

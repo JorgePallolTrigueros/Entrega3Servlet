@@ -1,0 +1,17 @@
+CREATE TABLE IF NOT EXISTS agenda_cuenta (
+    id BIGINT AUTO_INCREMENT PRIMARY KEY,
+    nombre VARCHAR(60) NOT NULL,
+    apellidos VARCHAR(100) NOT NULL,
+    correo VARCHAR(254) NOT NULL UNIQUE,
+    clave VARCHAR(255) NOT NULL,
+    revision BIGINT NOT NULL DEFAULT 0
+);
+
+CREATE TABLE IF NOT EXISTS agenda_direccion (
+    id BIGINT AUTO_INCREMENT PRIMARY KEY,
+    cuenta_id BIGINT NOT NULL,
+    linea VARCHAR(180) NOT NULL,
+    complemento VARCHAR(160) NOT NULL,
+    favorita BOOLEAN NOT NULL DEFAULT FALSE,
+    FOREIGN KEY (cuenta_id) REFERENCES agenda_cuenta(id) ON DELETE CASCADE
+);
